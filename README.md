@@ -1,10 +1,46 @@
-# VocalFolio
+# VocalFolio 2.0 pour Windows
+
+[**Télécharger VocalFolio.exe pour Windows x64**](../../releases/latest/download/VocalFolio.exe) · [Versions et empreintes SHA-256](../../releases)
+
+VocalFolio enregistre le microphone et le son du PC, transcrit les échanges et permet de corriger les voix, réécouter un passage et produire un compte rendu.
+
+## Personnaliser les résumés ChatGPT
+
+1. Dans **Paramètres**, choisir **Continuer avec ChatGPT** et sélectionner un modèle disponible sur le compte.
+2. Modifier **Consigne du résumé ChatGPT** puis cliquer sur **Enregistrer la consigne**. Le profil Windows conserve cette préférence pour les prochaines réunions.
+3. Dans **Transcription → Résumé → Générer avec ChatGPT**, relire le texte puis confirmer l’envoi à OpenAI. Le résumé local utilise son propre modèle.
+
+Exemple de consigne à adapter
+
+> Commence par trois phrases de synthèse. Présente ensuite les décisions et un tableau des actions avec responsable, échéance et horodatage. Écris « à préciser » pour chaque information manquante.
+
+## Transcription et écoute
+
+- Cliquer sur un horaire pour écouter le passage. Le bouton Arrêter apparaît pendant la lecture.
+- **Résumé** donne accès aux comptes rendus locaux, à ChatGPT et au dernier résumé enregistré.
+- **Exporter** regroupe le texte, les sous-titres et les extraits imprimables en PDF.
+- **Options** permet de renommer une voix, de gérer les corrections, de choisir la sortie audio et de retrouver le dossier de la réunion.
+
+## Transcription OpenAI facultative
+
+Dans Paramètres, choisir OpenAI API et saisir une clé API pour la session. Les pistes audio sont envoyées séparément après confirmation et facturées par OpenAI hors abonnement ChatGPT. Pour un enregistrement existant, utiliser Bibliothèque → Relancer la transcription. Les pistes longues sont découpées sous 25 Mo et les voix sont à vérifier entre extraits. Le mode local est sélectionné au démarrage.
+
+## Parcours V2
+
+- Accueil → Enregistrer. Tester les deux niveaux, confirmer les autorisations, démarrer puis terminer la capture. L’analyse peut être annulée et relancée depuis Bibliothèque.
+- Importer → choisir ou déposer les fichiers → Traiter la file. Installer FFmpeg et FFprobe sur le PATH pour cet usage. Sélectionner la piste pour une vidéo multilingue. Les éléments décodés passent en bibliothèque. Après une interruption, y relancer les analyses incomplètes.
+- Double-cliquer sur une réunion récente. Chercher dans le champ de droite avec Entrée. Cliquer sur un horaire pour écouter. Les corrections sont sauvegardées à la validation de la cellule. « Version précédente » échange les transcriptions après réanalyse.
+- Résumé IA local télécharge au premier usage [Qwen2.5 1.5B Instruct Q4](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF) et [llama.cpp b13683](https://github.com/ggml-org/llama.cpp/releases/tag/b13683) avec vérification SHA-256. Prévoir environ 1,2 Go et de la mémoire disponible. Le traitement par extraits peut perdre du contexte. Vérifier les décisions et les tâches. « Extraits et PDF » rassemble des passages par mots-clés. Choisir Microsoft Print to PDF pour enregistrer.
+- ChatGPT facultatif et expérimental. Dans Paramètres, se connecter via le navigateur et choisir un modèle dans la liste chargée depuis le compte. Actualiser recharge le catalogue. Le choix est mémorisé par compte. Revenir dans Transcription, vérifier le texte avant envoi. Se reconnecter en cas d’expiration.
+- Le profil Windows est partagé avec la V1. Pour tester séparément, définir REUNION_LOCALE_DATA vers un dossier de test avant le lancement. Éviter les modifications simultanées d’une même réunion.
+
+## Application
 
 <img src="branding/vocalfolio-logo.png" alt="Logo VocalFolio : une onde vocale et une page" width="112" />
 
-**Capturez vos réunions. Retrouvez chaque voix. Gardez vos données en local.**
+**Capturez vos réunions. Retrouvez chaque voix. Choisissez le traitement local.**
 
-Application Windows de capture micro + son du PC, transcription locale et distinction des intervenants. Interface française, mode portable, aucun compte ni service de transcription distant.
+Application Windows de capture micro + son du PC, transcription locale et distinction des intervenants. Interface française, mode portable, sans compte en mode local.
 
 ## Télécharger
 
@@ -46,7 +82,7 @@ Portable signifie « sans installation » : les données restent dans le profil 
 - Audio en WAV mono 16 bits : environ 0,69 Go par piste pour deux heures à 48 kHz ; limite WAV classique d’environ 4 Go par piste.
 - Décocher la conservation des audios supprime les WAV après réussite et empêche réécoute/nouvelle analyse. Les pistes sont conservées après erreur ou annulation.
 - La sortie sélectionnée est capturée dans son ensemble, y compris notifications et autres applications. Un casque réduit les reprises par le micro.
-- Pas de résumé automatique, reconnaissance d’identité entre réunions ou chiffrement intégré. Bluetooth en changement de profil et CUDA non validés de bout en bout.
+- Pas de reconnaissance d’identité entre réunions ou chiffrement intégré. Bluetooth en changement de profil et CUDA non validés de bout en bout.
 
 ## Compiler et vérifier
 

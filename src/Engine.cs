@@ -34,10 +34,11 @@ public static class Engine
   int verified=0;
   foreach(var model in profile.Files){if(!await Verify(model,ct))throw new InvalidDataException("Installez les modèles vérifiés depuis Paramètres avant l’analyse.");progress.Update("Vérification des modèles locaux",4d*++verified/profile.Files.Count);}
   double Duration(string track){using var wav=new WaveFileReader(Path.Combine(m.Directory,track+".wav"));return wav.TotalTime.TotalSeconds;}
-  double total=Duration("pc")+Duration("mic"),completed=0;
+  var tracks = new[]{"pc","mic"}.Where(track => File.Exists(Path.Combine(m.Directory,track+".wav")) && Duration(track)>0).ToArray();
+  double total=tracks.Sum(Duration),completed=0;
   if(total<=0)throw new InvalidDataException("Les pistes audio sont vides.");
   var result=new List<Segment>();
-  foreach(var track in new[]{"pc","mic"}) {
+  foreach(var track in tracks) {
    var input=Path.Combine(m.Directory,track+".wav");
    if(!File.Exists(input))throw new FileNotFoundException("Piste audio absente : "+input);
    var output=Path.Combine(m.Directory,track+".json");
@@ -108,4 +109,3 @@ public static class Engine
   finally {if(!process.HasExited){process.Kill(true);await process.WaitForExitAsync(CancellationToken.None);}try{await Task.WhenAll(stdout,stderr);}catch(OperationCanceledException){}}
  }
 }
-

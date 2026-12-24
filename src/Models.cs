@@ -4,6 +4,7 @@ using System.Text.Json;
 namespace ReunionLocale;
 public class Settings
 {
+ public string SummaryPrompt { get; set; } = "";
  public string Storage { get; set; } = Path.Combine(Store.Root,"meetings");
  public string Engine { get; set; } = "";
  public string ModelId { get; set; } = "nemotron";
@@ -70,4 +71,3 @@ public static class Store
   return b.ToString();
  }
 }
-

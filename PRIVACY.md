@@ -1,6 +1,6 @@
 # Confidentialité
 
-- L’audio et la transcription sont traités localement. VocalFolio ne les envoie pas à un service distant et n’intègre pas de télémétrie.
+- Le traitement par défaut est local. En mode API OpenAI, chaque piste audio est envoyée à OpenAI après confirmation de la réunion. La clé API reste en mémoire pour la session. Le résumé local utilise Qwen. Une connexion facultative à ChatGPT ouvre le navigateur. Après confirmation, OpenAI reçoit la consigne et le texte affichés, y compris les noms des voix. Les jetons sont protégés par Windows dans chatgpt.bin. Déconnecter efface cette copie locale. Les résumés, versions précédentes et chemins de la file sont conservés sur le PC.
 - Les téléchargements de modèles contactent Hugging Face et ses hébergeurs ; les dépendances manquantes contactent GitHub/NVIDIA. Ces hébergeurs reçoivent les informations réseau normales des requêtes, notamment l’adresse IP. Aucune piste de réunion n’est jointe à ces requêtes.
 - Le moteur embarqué utilise des processus enfants locaux, sans serveur HTTP de transcription.
 - Les données sont dans le profil Windows, sous `%LOCALAPPDATA%\ReunionLocale`, ou le dossier personnalisé choisi. Les WAV, JSON, exports et journaux peuvent contenir des informations sensibles.

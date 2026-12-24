@@ -1,3 +1,10 @@
+# VocalFolio 2.0.0
+
+- Accueil clair, bibliothèque filtrable et import audio et vidéo par lots avec FFmpeg et FFprobe.
+- Trois menus dans Transcription. Cliquer sur un horaire pour réécouter le passage.
+- Consigne ChatGPT personnalisable et mémorisée dans Paramètres. Prévisualisation avant envoi.
+- Résumé local avec Qwen et connexion ChatGPT facultative. Transcription via API OpenAI disponible avec facturation séparée.
+
 # Changelog
 
 ## v1.0.1 — Application icon
